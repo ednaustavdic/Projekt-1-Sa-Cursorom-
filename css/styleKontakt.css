@@ -11,9 +11,6 @@ body {
     line-height: 1.6;
 }
 
-/* Header and navigation styles are intentionally omitted here
-   so the contact page uses the shared header/nav from
-   `css/style.css` for consistent appearance across the site. */
 
 a, a:hover, a:visited, a:active {
     color: #c30f10;
@@ -54,7 +51,7 @@ article {
 
 .kontakt-forma {
     flex: 1 1 45%;
-    max-width: 500px; /* Ograničava širinu forme */
+    max-width: 500px;
 }
 
 /* Forma */
@@ -81,7 +78,7 @@ input[type=email],
 input[type=tel],
 textarea {
     box-sizing: border-box;
-    width: 100%; /* zauzima cijeli prostor */
+    width: 100%; 
     margin-bottom: 10px;
     padding: 6px;
     border: 1px solid #ccc;

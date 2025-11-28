@@ -1,13 +1,12 @@
 <?php
-// Povezivanje s bazom
 $servername = "localhost:3306";
-$username = "root"; // podrazumijevano u XAMPP-u
-$password = "";     // prazno ako nisi postavila lozinku
+$username = "root"; 
+$password = "";    
 $dbname = "kontakt_baza";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 
-// Provjera konekcije
+
 if ($conn->connect_error) {
     die("Greška pri povezivanju s bazom: " . $conn->connect_error);
 }

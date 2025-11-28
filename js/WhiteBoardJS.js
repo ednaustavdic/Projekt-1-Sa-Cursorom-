@@ -5,7 +5,6 @@ const imageLayer = document.getElementById('imageLayer');
 const imgCtx = imageLayer.getContext('2d');
 const bgColorCanvas = document.getElementById('bgColor');
 const bgCtx = bgColorCanvas.getContext('2d');
-
 const colorPicker = document.getElementById('colorPicker');
 const brushSize = document.getElementById('brushSize');
 const clearBtn = document.getElementById('clearBtn');
@@ -28,6 +27,23 @@ let isErasing = false;
 let lastPos = {x:0,y:0};
 let undoStack = [];
 const MAX_UNDO = 10;
+
+function customCursor(){
+    const canvas = board;
+
+    canvas.classList.remove(
+        "cursor-pencil",    
+        "cursor-eraser",
+        "cursor-marker",
+        "cursor-spray",
+        "cursor-bucket"
+
+    );
+    canvas.classList.add("cursor-" + currentTool);
+};
+
+
+
 
 function resizeCanvases(w=900,h=500){
     [board, imageLayer, bgColorCanvas].forEach(c=>{
@@ -74,19 +90,16 @@ function playSpongeSound(){
     noise.buffer = buffer; noise.connect(audioCtx.destination); noise.start();
 }
 
+//*Napraviti klase u css koje se dodjeljuju ovisno o alatu *//
+toolSelect.addEventListener('change', (e)=>{
+     currentTool = e.target.value;
+     customCursor();
+    });
+     
 
-toolSelect.addEventListener('change', (e)=>{ setTool(e.target.value); });
-function setTool(t){
-    currentTool = t;
-    if(t === 'eraser'){
-        board.style.cursor = "url('../slike/sponge.png') 0 0, auto";
-    } else if(t === 'pencil'){
-        board.style.cursor = "url('../slike/pencil.png') 0 0, auto";
-    } else {
-        board.style.cursor = 'crosshair';
-    }
-}
-setTool('pencil');
+
+
+
 
 function startDrawing(e){
     drawing = true;

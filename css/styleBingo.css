@@ -1,4 +1,4 @@
-/* styleBingo.css - restored friendly Bingo styles */
+
 body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fbf7f0; color: #222; }
 .bingo-wrapper { max-width: 920px; margin: 36px auto; background: linear-gradient(180deg,#fff 0%, #fffaf6 100%); border-radius: 12px; box-shadow: 0 6px 20px rgba(20,20,40,0.06); padding: 28px; }
 .bingo-wrapper h1 { text-align: center; font-family: Georgia, serif; margin: 4px 0 20px; font-size: 42px; letter-spacing: 2px; }
@@ -7,7 +7,6 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fbf7f0; co
 .bingo-controls button:active{ transform: translateY(1px); }
 .wins-counter { background:#f4e9f1; color:#5a2b4a; padding:8px 12px; border-radius:10px; font-weight:700; margin-left:6px; }
 
-/* Ensure controls' buttons are inline (override generic button rules) */
 .bingo-controls button { display: inline-flex; margin: 0; align-items: center; justify-content: center; }
 
 .bingo-grid { margin: 0 auto; border-collapse: separate; border-spacing: 10px; }
